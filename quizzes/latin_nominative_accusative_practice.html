@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nominative and Accusative Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one reading column; each exercise is a card tinted with one of the four Glossomathia section families, cycling purple, blue, green, rose */
+:root{
+  --ground:#fbf9fd; --surface:#ffffff; --ink:#4a4458; --muted:#7d7590; --line:#e6def0;
+  --purple:#8e7cc3; --purple-deep:#6d5b87; --purple-tint:#f7eef9;
+  --blue:#7aa6b9;   --blue-deep:#3f6d82;   --blue-tint:#e9f1f7;
+  --green:#6fae84;  --green-deep:#3f7a54;  --green-tint:#eaf6ee;
+  --rose:#c98bb0;   --rose-deep:#9c5980;   --rose-tint:#fbeef5;
+  --lavender:#ece3f7; --gold:#b8963f;
+  --ok:#3f7a54; --ok-bg:#e3f3e8; --bad:#a3405f; --bad-bg:#fbe7ee;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ground:#1c1922; --surface:#25212d; --ink:#e8e3f0; --muted:#a69fb6; --line:#3a3446;
+  --purple:#a998d8; --purple-deep:#c4b6ec; --purple-tint:#2d2740;
+  --blue:#8fbccf; --blue-deep:#a9d0e0; --blue-tint:#1f2d35;
+  --green:#86c39a; --green-deep:#a3d6b3; --green-tint:#1f2e25;
+  --rose:#dba2c4; --rose-deep:#ebbbd7; --rose-tint:#342430;
+  --lavender:#2e2840; --gold:#d6b766;
+  --ok:#8fd1a4; --ok-bg:#1d3326; --bad:#f09ab5; --bad-bg:#3a1f2a; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --ground:#1c1922; --surface:#25212d; --ink:#e8e3f0; --muted:#a69fb6; --line:#3a3446;
+  --purple:#a998d8; --purple-deep:#c4b6ec; --purple-tint:#2d2740;
+  --blue:#8fbccf; --blue-deep:#a9d0e0; --blue-tint:#1f2d35;
+  --green:#86c39a; --green-deep:#a3d6b3; --green-tint:#1f2e25;
+  --rose:#dba2c4; --rose-deep:#ebbbd7; --rose-tint:#342430;
+  --lavender:#2e2840; --gold:#d6b766;
+  --ok:#8fd1a4; --ok-bg:#1d3326; --bad:#f09ab5; --bad-bg:#3a1f2a; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:28px 48px;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.brand{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--muted);letter-spacing:.02em}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1.05;margin:0;color:var(--purple-deep);text-wrap:balance}
+.sub{margin:0;color:var(--muted);max-width:60ch}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.score b{font-variant-numeric:tabular-nums;font-size:1.15rem}
+.bar{flex:1;min-width:120px;height:8px;background:var(--lavender);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--accent,var(--purple));color:#fff}
+.btn.ghost{background:transparent;color:var(--accent-deep,var(--purple-deep));border:1.5px solid var(--accent,var(--purple))}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+details.rules{background:var(--lavender);border-radius:14px;padding:14px 18px}
+details.rules summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--purple-deep)}
+.rules table{border-collapse:collapse;width:100%;margin-block:10px;font-size:.95rem}
+.rules th,.rules td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rules th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rules ul{margin:6px 0 0;padding-left:20px}
+.tbl{overflow-x:auto}
+
+section.ex{--accent:var(--purple);--accent-deep:var(--purple-deep);--tint:var(--purple-tint);background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:18px;display:grid;gap:14px}
+section.ex.blue{--accent:var(--blue);--accent-deep:var(--blue-deep);--tint:var(--blue-tint)}
+section.ex.green{--accent:var(--green);--accent-deep:var(--green-deep);--tint:var(--green-tint)}
+section.ex.rose{--accent:var(--rose);--accent-deep:var(--rose-deep);--tint:var(--rose-tint)}
+.ex h2{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;margin:0;color:var(--accent-deep);text-wrap:balance}
+.ex h2 small{display:block;font-family:var(--body);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ex .how{margin:0;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.result{font-weight:700;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+
+.items{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.item{background:var(--tint);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.la{font-weight:700}
+.num{color:var(--accent-deep);font-weight:800;margin-right:6px;font-variant-numeric:tabular-nums}
+
+.grid1{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center}
+.grid1 .h{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.grid1 .row{display:contents}
+.grid1 .nom{font-weight:700}
+.grid1 .nom span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+
+input[type=text]{font:inherit;width:100%;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+input.end{width:4.2em;padding:4px 6px;text-align:center;display:inline-block}
+.fix{font-size:.85rem;color:var(--bad);font-weight:700}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.noun{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.noun .w{font-weight:700;min-width:5.5em}
+.chips{display:flex;gap:4px}
+.chip,.opt{font:inherit;font-size:.9rem;font-weight:700;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent-deep);border-radius:99px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed=true],.opt[aria-pressed=true]{background:var(--accent);color:#fff}
+.chip.ok,.opt.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.chip.bad,.opt.bad{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.sent{line-height:2.1}
+.model{font-size:.92rem;color:var(--ok);font-weight:700}
+.self{display:flex;gap:6px;flex-wrap:wrap}
+.note{font-size:.88rem;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-family:var(--display);font-size:1.1rem}
+@media (max-width:480px){.grid1{grid-template-columns:1fr 1fr}.grid1 .nom{grid-column:1/-1}.grid1 .h:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Glossomathia · Latin</div>
+    <h1>Nominative and Accusative</h1>
+    <p class="sub">1st and 2nd declension. Do each exercise, press <b>Check</b>, and fix anything marked in red. Macrons are optional when you type.</p>
+  </header>
+
+  <div class="score" aria-live="polite">
+    <span>Score <b id="total">0 / 0</b></span>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <button class="btn ghost" id="resetAll" type="button">Start over</button>
+  </div>
+
+  <details class="rules" open>
+    <summary>Quick rules</summary>
+    <p>The <b>nominative</b> is the subject, the one doing the action. The <b>accusative</b> is the direct object, the one receiving it. Word order is free in Latin, so look at the <b>ending</b>, not the position.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Declension</th><th>Nom. sg.</th><th>Acc. sg.</th><th>Nom. pl.</th><th>Acc. pl.</th></tr></thead>
+      <tbody>
+        <tr><td>1st (puella)</td><td>a</td><td>am</td><td>ae</td><td>ās</td></tr>
+        <tr><td>2nd masc. (dominus)</td><td>us</td><td>um</td><td>ī</td><td>ōs</td></tr>
+        <tr><td>2nd masc. (puer, ager)</td><td>er</td><td>(e)rum</td><td>(e)rī</td><td>(e)rōs</td></tr>
+        <tr><td>2nd neut. (bellum)</td><td>um</td><td>um</td><td>a</td><td>a</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>Neuter:</b> nominative and accusative look the same. Use the verb and the meaning.</li>
+      <li><b>agricola, nauta, poēta</b> are masculine but decline like puella.</li>
+      <li><b>ager</b> drops the e (agrum); <b>puer</b> keeps it (puerum).</li>
+      <li>A singular verb (amat) needs a singular subject; a plural verb (amant) needs a plural one.</li>
+    </ul>
+  </details>
+
+  <section class="ex" id="ex1">
+    <h2><small>Exercise 1</small>From nominative to accusative</h2>
+    <p class="how">Type the accusative singular and the accusative plural.</p>
+    <div class="grid1" id="g1">
+      <div class="h">Nominative</div><div class="h">Acc. sg.</div><div class="h">Acc. pl.</div>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-check="1">Check</button><button class="btn ghost" type="button" data-show="1">Show answers</button><span class="result" id="r1"></span></div>
+  </section>
+
+  <section class="ex blue" id="ex2">
+    <h2><small>Exercise 2</small>Nominative or accusative?</h2>
+    <p class="how">For each noun, pick the case and the number.</p>
+    <ol class="items" id="g2"></ol>
+    <div class="actions"><button class="btn" type="button" data-check="2">Check</button><span class="result" id="r2"></span></div>
+  </section>
+
+  <section class="ex green" id="ex3">
+    <h2><small>Exercise 3</small>Choose the correct form</h2>
+    <p class="how">Tap the form that fits the sentence.</p>
+    <ol class="items" id="g3"></ol>
+    <div class="actions"><button class="btn" type="button" data-check="3">Check</button><span class="result" id="r3"></span></div>
+  </section>
+
+  <section class="ex rose" id="ex4">
+    <h2><small>Exercise 4</small>Fill in the endings</h2>
+    <p class="how">Type only the ending. The hint tells you the case and number.</p>
+    <ol class="items" id="g4"></ol>
+    <div class="actions"><button class="btn" type="button" data-check="4">Check</button><button class="btn ghost" type="button" data-show="4">Show answers</button><span class="result" id="r4"></span></div>
+  </section>
+
+  <section class="ex" id="ex5">
+    <h2><small>Exercise 5</small>Translate</h2>
+    <p class="how">Latin into English: write your translation, reveal the model, and mark yourself. English into Latin is checked for you, in any word order.</p>
+    <ol class="items" id="g5"></ol>
+    <div class="actions"><button class="btn" type="button" data-check="5">Check</button><span class="result" id="r5"></span></div>
+  </section>
+
+  <footer>❀ Glossomathia ❀</footer>
+</div>
+
+<script>
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z\s]/g,"").replace(/\s+/g," ").trim();
+const el = (t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else e.setAttribute(n,v)}k.forEach(c=>e.append(c));return e};
+const scores={};
+function setScore(n,got,max,label){scores[n]=[got,max];document.getElementById("r"+n).textContent=label??`${got} / ${max} correct`;let g=0,m=0;Object.values(scores).forEach(([a,b])=>{g+=a;m+=b});document.getElementById("total").textContent=`${g} / ${m}`;document.getElementById("fill").style.width=m?(g/m*100)+"%":"0"}
+
+/* Exercise 1 */
+const E1=[["puella","girl","puellam","puellās"],["agricola","farmer","agricolam","agricolās"],["dominus","master","dominum","dominōs"],["puer","boy","puerum","puerōs"],["ager","field","agrum","agrōs"],["vir","man","virum","virōs"],["dōnum","gift","dōnum","dōna"],["templum","temple","templum","templa"],["nauta","sailor","nautam","nautās"],["liber","book","librum","librōs"]];
+const g1=document.getElementById("g1");
+E1.forEach(([n,m,s,p],i)=>{
+  const row=el("div",{class:"row"});
+  row.append(el("div",{class:"nom",html:`${n}<span>${m}</span>`}));
+  [s,p].forEach((ans,j)=>{const inp=el("input",{type:"text",id:`e1-${i}-${j}`,"aria-label":`${n}, accusative ${j?"plural":"singular"}`,autocomplete:"off",autocapitalize:"off",spellcheck:"false"});inp.dataset.ans=ans;row.append(inp)});
+  g1.append(row);
+});
+
+/* Exercise 2 */
+const E2=[["Puella rosam amat.",[["puella","N","S"],["rosam","A","S"]]],["Servī dominum timent.",[["servī","N","P"],["dominum","A","S"]]],["Agricola equōs videt.",[["agricola","N","S"],["equōs","A","P"]]],["Nautae īnsulās vident.",[["nautae","N","P"],["īnsulās","A","P"]]],["Puer dōna portat.",[["puer","N","S"],["dōna","A","P"]],"dōna is neuter: it could be nominative, but portat is singular, so the subject is puer."],["Bellum fēminās terret.",[["bellum","N","S"],["fēminās","A","P"]],"bellum is neuter: the war does the frightening, so it is the subject."],["Virī templa laudant.",[["virī","N","P"],["templa","A","P"]]],["Fēminam puerī vocant.",[["fēminam","A","S"],["puerī","N","P"]],"The object comes first here. The ending decides, not the position."]];
+const g2=document.getElementById("g2");
+E2.forEach(([sent,nouns,note],i)=>{
+  const li=el("li",{class:"item"});
+  li.append(el("div",{class:"la",html:`<span class="num">${i+1}</span>${sent}`}));
+  const pair=el("div",{class:"pair"});
+  nouns.forEach(([w,c,nm],j)=>{
+    const box=el("div",{class:"noun"},el("span",{class:"w"},w));
+    [["case",[["N","Nom."],["A","Acc."]],c],["num",[["S","Sg."],["P","Pl."]],nm]].forEach(([k,opts,ans])=>{
+      const grp=el("div",{class:"chips",role:"group","aria-label":`${w} ${k==="case"?"case":"number"}`});grp.dataset.ans=ans;
+      opts.forEach(([v,l])=>{const b=el("button",{class:"chip",type:"button","aria-pressed":"false"},l);b.dataset.v=v;b.onclick=()=>{grp.querySelectorAll(".chip").forEach(x=>{x.setAttribute("aria-pressed",x===b?"true":"false");x.classList.remove("ok","bad")})};grp.append(b)});
+      box.append(grp);
+    });
+    pair.append(box);
+  });
+  li.append(pair);
+  if(note){const n=el("div",{class:"note",hidden:""},note);li.append(n)}
+  g2.append(li);
+});
+
+/* Exercise 3 */
+const E3=[["Dominus","servus","servum","vocat.",1],["","Puellae","Puellās","aquam portant.",0],["Agricola","ager","agrum","arat.",1],["Nauta","īnsula","īnsulam","videt.",1],["","Amīcī","Amīcōs","puerum laudant.",0],["Fēminae","liber","librum","habent.",1],["Poēta","rosae","rosās","amat.",1],["","Vir","Virum","equum videt.",0]];
+const g3=document.getElementById("g3");
+E3.forEach(([pre,a,b,post,ans],i)=>{
+  const li=el("li",{class:"item"});const s=el("div",{class:"sent"});
+  s.append(el("span",{class:"num"},String(i+1)));if(pre)s.append(pre+" ");
+  const grp=el("span",{class:"chips",style:"display:inline-flex",role:"group","aria-label":`Sentence ${i+1} choice`});grp.dataset.ans=ans;
+  [a,b].forEach((t,k)=>{const o=el("button",{class:"opt",type:"button","aria-pressed":"false"},t);o.dataset.v=k;o.onclick=()=>{grp.querySelectorAll(".opt").forEach(x=>{x.setAttribute("aria-pressed",x===o?"true":"false");x.classList.remove("ok","bad")})};grp.append(o)});
+  s.append(grp," "+post);li.append(s);g3.append(li);
+});
+
+/* Exercise 4 */
+const E4=[
+  [[["Puell","a","nom. sg."],["vi","am","acc. sg."]],"videt."],
+  [[["Serv","ī","nom. pl."],["agr","ōs","acc. pl."]],"arant."],
+  [[["Agricol","ae","nom. pl."],["silv","am","acc. sg."]],"amant."],
+  [[["Domin","us","nom. sg."],["templ","a","acc. pl."]],"laudat."],
+  [[["Naut","a","nom. sg."],["equ","um","acc. sg."]],"timet."],
+  [[["Puer","ī","nom. pl."],["dōn","um","acc. sg."]],"portant."]
+];
+const g4=document.getElementById("g4");
+E4.forEach((row,i)=>{
+  const [parts,verb]=row;const li=el("li",{class:"item"});const s=el("div",{class:"sent"});
+  s.append(el("span",{class:"num"},String(i+1)));
+  parts.forEach(([stem,end,hint],j)=>{const inp=el("input",{type:"text",class:"end",id:`e4-${i}-${j}`,"aria-label":`${stem}, ending for ${hint}`,autocomplete:"off",autocapitalize:"off",spellcheck:"false"});inp.dataset.ans=end;s.append(el("b",{},stem),inp,el("span",{class:"note"},` (${hint}) `))});
+  s.append(verb);li.append(s);g4.append(li);
+});
+
+/* Exercise 5 */
+const E5=[["la","Fēmina servōs vocat.","The woman calls the slaves."],["la","Puerī poētam laudant.","The boys praise the poet."],["la","Dominum puella videt.","The girl sees the master."],["la","Nautae dōna portant.","The sailors carry the gifts."],["en","The farmer loves the fields.","Agricola agrōs amat."],["en","The men see the girl.","Virī puellam vident."],["en","The friends carry the book.","Amīcī librum portant."],["en","The sailor fears the war.","Nauta bellum timet."]];
+const g5=document.getElementById("g5");
+E5.forEach(([dir,src,ans],i)=>{
+  const li=el("li",{class:"item"});
+  li.append(el("div",{class:"la",html:`<span class="num">${i+1}</span>${src}`}));
+  const inp=el("input",{type:"text",id:`e5-${i}`,placeholder:dir==="la"?"Your English translation":"Your Latin",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":`Translate sentence ${i+1}`});inp.dataset.ans=ans;inp.dataset.dir=dir;li.append(inp);
+  const model=el("div",{class:"model",hidden:""},"Model: "+ans);li.append(model);
+  if(dir==="la"){const self=el("div",{class:"self",hidden:""});self.dataset.v="";
+    [["y","I got it"],["n","Not yet"]].forEach(([v,l])=>{const b=el("button",{class:"chip",type:"button","aria-pressed":"false"},l);b.onclick=()=>{self.dataset.v=v;self.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));check(5)};self.append(b)});
+    li.append(self)}
+  g5.append(li);
+});
+
+function mark(inp,ok){inp.classList.toggle("ok",ok);inp.classList.toggle("bad",!ok)}
+function check(n){
+  let got=0,max=0;
+  if(n===1||n===4){document.querySelectorAll(n===1?"#g1 input":"#g4 input").forEach(inp=>{max++;const ok=norm(inp.value)===norm(inp.dataset.ans);if(ok)got++;mark(inp,ok)})}
+  if(n===2||n===3){document.querySelectorAll(`#g${n} [role=group]`).forEach(grp=>{max++;const sel=grp.querySelector("[aria-pressed=true]");grp.querySelectorAll("button").forEach(b=>b.classList.remove("ok","bad"));if(sel){const ok=sel.dataset.v===grp.dataset.ans;sel.classList.add(ok?"ok":"bad");if(ok)got++}});
+    if(n===2)document.querySelectorAll("#g2 .note").forEach(x=>x.hidden=false)}
+  if(n===5){let pending=0;document.querySelectorAll("#g5 .item").forEach(li=>{const inp=li.querySelector("input");max++;li.querySelector(".model").hidden=false;
+      if(inp.dataset.dir==="en"){const a=norm(inp.value).split(" ").sort().join(" "),b=norm(inp.dataset.ans).split(" ").sort().join(" ");const ok=a===b;mark(inp,ok);if(ok)got++}
+      else{const self=li.querySelector(".self");self.hidden=false;if(self.dataset.v==="y")got++;else if(!self.dataset.v)pending++}});
+    setScore(5,got,max,`${got} / ${max} correct`+(pending?` · mark yourself on ${pending} more`:""));return}
+  setScore(n,got,max);
+}
+document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>check(+b.dataset.check));
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const n=b.dataset.show;document.querySelectorAll(`#g${n} input`).forEach(i=>{i.value=i.dataset.ans;i.classList.remove("ok","bad")});document.getElementById("r"+n).textContent="Answers shown";});
+document.getElementById("resetAll").onclick=()=>{
+  document.querySelectorAll("input").forEach(i=>{i.value="";i.classList.remove("ok","bad")});
+  document.querySelectorAll("[aria-pressed]").forEach(b=>{b.setAttribute("aria-pressed","false");b.classList.remove("ok","bad")});
+  document.querySelectorAll("#g2 .note,#g5 .model,#g5 .self").forEach(x=>x.hidden=true);
+  document.querySelectorAll("#g5 .self").forEach(x=>x.dataset.v="");
+  for(const k in scores)delete scores[k];[1,2,3,4,5].forEach(n=>document.getElementById("r"+n).textContent="");
+  document.getElementById("total").textContent="0 / 0";document.getElementById("fill").style.width="0";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+
+</body>
+</html>
