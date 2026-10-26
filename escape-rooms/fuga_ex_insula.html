@@ -1,0 +1,299 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fuga ex Īnsulā</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one narrow column; a stairwell of four coloured rooms climbing to the door. */
+:root{
+  --bg:#f7f2fc; --card:#ffffff; --ink:#4a4458; --muted:#7d7590; --line:#e4daf0;
+  --wordmark:#b3a7c9; --gold:#c6a75e; --ok:#3f7a54; --okbg:#eaf6ee; --no:#9c5980; --nobg:#fbeef5;
+  --purple:#8e7cc3; --purple2:#6d5b87; --purplebg:#f3ecfa;
+  --blue:#7aa6b9; --blue2:#3f6d82; --bluebg:#e9f1f7;
+  --green:#6fae84; --green2:#3f7a54; --greenbg:#eaf6ee;
+  --rose:#c98bb0; --rose2:#9c5980; --rosebg:#fbeef5;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1e1a26; --card:#29233a; --ink:#ece6f5; --muted:#b4aac6; --line:#3d3550;
+  --wordmark:#8c80a6; --gold:#d8bd78; --ok:#9fd6b0; --okbg:#21362a; --no:#efb3d4; --nobg:#3a2433;
+  --purple:#b3a3e6; --purple2:#d3c7f5; --purplebg:#2f2742;
+  --blue:#9cc6d8; --blue2:#c3e2ee; --bluebg:#22303a;
+  --green:#94cfa6; --green2:#bfe6cb; --greenbg:#20322a;
+  --rose:#e2aacb; --rose2:#f3cfe3; --rosebg:#382636; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1e1a26; --card:#29233a; --ink:#ece6f5; --muted:#b4aac6; --line:#3d3550;
+  --wordmark:#8c80a6; --gold:#d8bd78; --ok:#9fd6b0; --okbg:#21362a; --no:#efb3d4; --nobg:#3a2433;
+  --purple:#b3a3e6; --purple2:#d3c7f5; --purplebg:#2f2742;
+  --blue:#9cc6d8; --blue2:#c3e2ee; --bluebg:#22303a;
+  --green:#94cfa6; --green2:#bfe6cb; --greenbg:#20322a;
+  --rose:#e2aacb; --rose2:#f3cfe3; --rosebg:#382636; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:6px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--wordmark);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.05;margin:0;color:var(--purple2);text-wrap:balance}
+.sub{color:var(--muted);font-weight:600;margin:0}
+.story{margin:6px 0 0;max-width:62ch}
+/* progress */
+.track{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.step .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:17px;background:var(--line);color:var(--card)}
+.step.now{color:var(--ink);border-color:var(--c)}
+.step.now .dot{background:var(--c)}
+.step.done .dot{background:var(--c);color:#fff}
+.letters{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);font-weight:700}
+.slot{width:38px;height:44px;border:2px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-size:26px;font-weight:700;color:var(--gold)}
+.slot.got{border-style:solid;border-color:var(--gold);background:var(--card)}
+/* room */
+.room{background:var(--card);border-radius:16px;border-top:6px solid var(--c);padding:22px clamp(16px,4vw,28px) 26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 0 var(--line)}
+.room-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.room h2{font-family:var(--display);font-size:1.9rem;margin:0;color:var(--c2);line-height:1.1}
+.room h2 small{font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:600;margin-left:6px}
+.count{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.task{background:var(--cbg);border-radius:10px;padding:12px 14px;margin:0;font-weight:600}
+.q{font-size:1.15rem;margin:0}
+.q .la{font-family:var(--display);font-size:1.45rem;font-weight:600;line-height:1.35}
+mark{background:none;color:var(--c2);border-bottom:3px solid var(--c);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+.opt{text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:focus-visible,.btn:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:.95rem}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-weight:800;background:var(--c);color:#fff}
+.btn.ghost{background:transparent;color:var(--c2);border:2px solid var(--c)}
+:root .btn{color:var(--card)}
+.hint{font-size:.92rem;color:var(--muted);font-style:italic}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tile{padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-align:left}
+.tile.la{font-family:var(--display);font-size:1.25rem;padding:6px 12px}
+.tile.sel{border-color:var(--c);background:var(--cbg)}
+.tile.paired{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default}
+.tile.shake{animation:shake .35s;border-color:var(--no)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+input.code{font-family:var(--display);font-size:2rem;letter-spacing:.2em;text-align:center;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,260px)}
+.review h3{font-family:var(--display);font-size:1.4rem;margin:8px 0 4px;color:var(--c2)}
+.review ul{margin:0;padding-left:20px}
+.review li{margin:4px 0}
+.review .la{font-family:var(--display);font-weight:600;font-size:1.15rem}
+footer{text-align:center;color:var(--wordmark);font-size:13px}
+canvas#conf{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+@media (max-width:440px){.match{gap:8px}.tile{font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){.tile.shake{animation:none}*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Glossomathia · Latin</div>
+    <h1>Fuga ex Īnsulā</h1>
+    <p class="sub">Suburani Chapter 4 · the saxum story · vocabulary and 2nd declension neuter nouns</p>
+    <p class="story">A rock flew through the window. Then a torch. Smoke is filling the stairs of the apartment block. Solve each room to collect a letter, then use the letters to open the door and get everyone out.</p>
+  </header>
+  <div class="track" id="track"></div>
+  <div class="letters">Letters: <span class="row" id="slots"></span></div>
+  <main id="stage"></main>
+  <footer>❀ Glossomathia · Play · Listen · Learn</footer>
+</div>
+<canvas id="conf"></canvas>
+
+<script>
+const ROOMS=[
+ {key:'cella',name:'Cella',en:'the bedroom',fam:'purple',letter:'S',
+  tip:'Say each word out loud and picture where it appears in the story.',
+  steps:[
+   {kind:'match',topic:'Vocabulary: nouns',task:'Match each noun to its meaning. Pick a Latin word, then its English partner.',
+    pairs:[['saxum','rock'],['verbum','word'],['perīculum','danger'],['caelum','sky, heaven'],['rēgnum','kingdom'],['praemium','reward'],['gaudium','joy'],['incendium','fire']]},
+   {kind:'match',topic:'Vocabulary: verbs and other words',task:'Now the verbs and the other people and things from the story.',
+    pairs:[['volitat','flies'],['tollit','picks up'],['exspectō','I wait for'],['exstinguit','puts out'],['nūntiat','announces'],['fax','torch'],['mendīcus','beggar'],['subitō','suddenly']]}
+  ]},
+ {key:'fenestra',name:'Fenestra',en:'the window',fam:'blue',letter:'A',
+  tip:'2nd declension neuter: the singular ends in -um, the plural ends in -a. Check the verb (est or sunt) and words like multa.',
+  steps:[
+   {q:'Christus est <span class="la">___ meum.</span>',o:['saxum','saxa','saxī','saxōs'],a:0,topic:'Singular or plural',why:'One Christ, one rock: singular <i>saxum</i>. "Christ is my rock."'},
+   {q:'<span class="la">___ et incendia nōn timeō.</span>',o:['saxa','saxum','saxae','saxōs'],a:0,topic:'Singular or plural',why:'It pairs with the plural <i>incendia</i>: "I do not fear rocks and fires." Neuter plural ends in -a.'},
+   {q:'<span class="la">multa ___ sunt in Subūrā.</span>',o:['perīcula','perīculum','perīculī','perīculōs'],a:0,topic:'Singular or plural',why:'<i>multa</i> and <i>sunt</i> are plural, so the noun is plural: <i>perīcula</i>, "dangers."'},
+   {q:'<span class="la">magnum ___ est, Rūfīna!</span>',o:['perīculum','perīcula','perīculō','perīculōs'],a:0,topic:'Singular or plural',why:'<i>est</i> is singular, so <i>perīculum</i>: "It is a great danger!"'},
+   {q:'<span class="la">Christus multa ___ nūntiat.</span>',o:['gaudia','gaudium','gaudiī','gaudiōs'],a:0,topic:'Singular or plural',why:'<i>multa</i> means "many," so plural <i>gaudia</i>: "Christ announces many joys."'},
+   {q:'<span class="la">gaudium meum est ___.</span>',o:['plēnum','plēna','plēnus','plēnam'],a:0,topic:'Adjective agreement',why:'<i>gaudium</i> is neuter singular, so the adjective matches: <i>plēnum</i>. "My joy is full."'},
+   {q:'<span class="la">est ___ in saxō!</span>',o:['verbum','verba','verbō','verbī'],a:0,topic:'Singular or plural',why:'<i>est</i> is singular: "There is a word on the rock!"'},
+   {q:'Which word is <b>plural</b>?',o:['incendia','incendium','rēgnum','caelum'],a:0,topic:'Singular or plural',why:'<i>incendia</i> ends in -a: "fires." The others end in -um and are singular.'}
+  ]},
+ {key:'scalae',name:'Scālae',en:'the stairs',fam:'green',letter:'X',
+  tip:'Neuter nouns look the same as subject and as object. Find the verb, then ask: who is doing it? The doer is nominative. The thing the action happens to is accusative.',
+  task:'What job does the highlighted word do in its sentence?',
+  steps:[
+   {q:'<span class="la">subitō <mark>saxum</mark> per fenestram volitat.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:0,topic:'Subject or object',why:'The rock is doing the flying, so it is the subject: nominative singular.'},
+   {q:'<span class="la">Quārtilla <mark>saxum</mark> tollit.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:1,topic:'Subject or object',why:'Quartilla does the picking up. The rock is what she picks up: accusative singular. Same spelling as the line before!'},
+   {q:'<span class="la">Rūfīna <mark>verbum</mark> legit.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:1,topic:'Subject or object',why:'Rufina reads. The word is what she reads: accusative singular.'},
+   {q:'<span class="la">multa <mark>perīcula</mark> sunt in Subūrā.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:2,topic:'Subject or object',why:'<i>sunt</i> means "there are." The dangers are the subject: nominative plural.'},
+   {q:'<span class="la"><mark>saxa</mark> et incendia nōn timeō.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:3,topic:'Subject or object',why:'"I" do the fearing (timeō). The rocks are what I fear: accusative plural.'},
+   {q:'<span class="la">Christus <mark>caelum</mark> regit.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:1,topic:'Subject or object',why:'Christ rules. The sky is what he rules: accusative singular.'},
+   {q:'<span class="la"><mark>rēgnum</mark> advenit.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:0,topic:'Subject or object',why:'The kingdom is the one coming: nominative singular.'},
+   {q:'<span class="la">Christus multa <mark>gaudia</mark> nūntiat.</span>',o:['nominative singular','accusative singular','nominative plural','accusative plural'],a:3,topic:'Subject or object',why:'Christ announces. The joys are what he announces: accusative plural.'}
+  ]},
+ {key:'ianua',name:'Iānua',en:'the front door',fam:'rose',letter:'U',
+  tip:'Find the verb first. Then find who does it (nominative). Then find who or what receives it (accusative, often ending in -m).',
+  task:'Choose the correct translation.',
+  steps:[
+   {q:'<span class="la">subitō fax per fenestram volitat.</span>',o:['Suddenly a torch flies through the window.','Suddenly a rock flies through the window.','Suddenly the window flies at the torch.','A torch suddenly closes the window.'],a:0,topic:'Translation',why:'<i>fax</i> is "torch," <i>volitat</i> is "flies."'},
+   {q:'<span class="la">ego Christum sōlum adōrō.</span>',o:['I worship Christ alone.','Christ alone worships me.','I worship the sun and Christ.','Christ worships only the earth.'],a:0,topic:'Translation',why:'<i>adōrō</i> ends in -ō: "I worship." <i>Christum</i> ends in -m: he is the one being worshipped.'},
+   {q:'<span class="la">rēgnum exspectō.</span>',o:['I wait for the kingdom.','The kingdom waits for me.','The king is waiting.','I expect a king.'],a:0,topic:'Translation',why:'<i>exspectō</i> ends in -ō, so "I" do the waiting. <i>rēgnum</i> is "kingdom," not "king."'},
+   {q:'<span class="la">quid? rēgem nōn habent Rōmānī!</span>',o:['What? The Romans do not have a king!','What? The king does not have Romans!','Why do the Romans not love the king?','What? The Romans are not kings!'],a:0,topic:'Translation',why:'<i>Rōmānī</i> is the subject and <i>habent</i> is plural to match. <i>rēgem</i> ends in -m: the king is what they do not have.'},
+   {q:'<span class="la">ancilla facem exstinguit.</span>',o:['The slave girl puts out the torch.','The torch burns the slave girl.','The slave girl lights the torch.','The mistress puts out the fire.'],a:0,topic:'Translation',why:'<i>ancilla</i> is the subject. <i>facem</i> ends in -m, so the torch is what gets put out.'},
+   {q:'<span class="la">omnēs Christiānī ancillam laudant.</span>',o:['All the Christians praise the slave girl.','The slave girl praises all the Christians.','All the Christians praise the mistress.','The Christians praise all the slave girls.'],a:0,topic:'Translation',why:'<i>laudant</i> is plural, so the Christians do the praising. <i>ancillam</i> ends in -m: she is the one praised.'}
+  ]}
+];
+const FAM={purple:['--purple','--purple2','--purplebg'],blue:['--blue','--blue2','--bluebg'],green:['--green','--green2','--greenbg'],rose:['--rose','--rose2','--rosebg']};
+
+let S;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function init(){
+  S={room:0,step:0,misses:[],missedKeys:new Set(),answered:false,done:false};
+  ROOMS.forEach(r=>r.steps.forEach(s=>{
+    if(s.kind==='match'){s.left=shuffle(s.pairs.map(p=>p[0]));s.right=shuffle(s.pairs.map(p=>p[1]));}
+    else{s.order=shuffle(s.o.map((_,i)=>i));}
+  }));
+  render();
+}
+function miss(topic,item,correct){const k=item;if(S.missedKeys.has(k))return;S.missedKeys.add(k);S.misses.push({topic,item,correct});}
+function famVars(f){const v=FAM[f];return `--c:var(${v[0]});--c2:var(${v[1]});--cbg:var(${v[2]})`;}
+
+function renderTrack(){
+  const t=document.getElementById('track');
+  t.innerHTML=ROOMS.map((r,i)=>{const cls=i<S.room||S.done?'done':i===S.room?'now':'';
+    return `<div class="step ${cls}" style="${famVars(r.fam)}"><span class="dot">${i+1}</span>${r.name}</div>`}).join('')
+   +`<div class="step ${S.room===4&&!S.done?'now':S.done?'done':''}" style="--c:var(--gold)"><span class="dot">✦</span>Porta</div>`;
+  document.getElementById('slots').innerHTML=ROOMS.map((r,i)=>`<span class="slot ${i<S.room||S.done?'got':''}">${i<S.room||S.done?r.letter:''}</span>`).join('');
+}
+function render(){
+  renderTrack();
+  const st=document.getElementById('stage');
+  if(S.done) return renderEnd(st);
+  if(S.room===4) return renderDoor(st);
+  const r=ROOMS[S.room], s=r.steps[S.step];
+  const total=r.steps.length;
+  let body='';
+  if(s.kind==='match') body=matchHTML(s);
+  else body=mcHTML(r,s);
+  st.innerHTML=`<section class="room" style="${famVars(r.fam)}">
+    <div class="room-head"><h2>${r.name}<small>${r.en}</small></h2><span class="count">${S.step+1} of ${total}</span></div>
+    ${body}</section>`;
+  if(s.kind==='match') wireMatch(r,s); else wireMC(r,s);
+}
+function mcHTML(r,s){
+  return `${r.task&&S.step===0?`<p class="task">${r.task}</p>`:''}
+   <p class="q">${s.q}</p>
+   <div class="opts">${s.order.map(i=>`<button class="opt" id="o${S.room}_${S.step}_${i}" data-i="${i}">${s.o[i]}</button>`).join('')}</div>
+   <div id="fb"></div><div class="row" id="next"></div>`;
+}
+function wireMC(r,s){
+  let tried=false;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, fb=document.getElementById('fb');
+    if(i===s.a){
+      document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      b.classList.add('right');
+      fb.innerHTML=`<div class="fb ok"><b>${tried?'Got it.':'Correct!'}</b>${s.why}</div>`;
+      const last=S.step===r.steps.length-1;
+      document.getElementById('next').innerHTML=`<button class="btn" id="go">${last?`Collect the letter ${r.letter}`:'Next'}</button>`;
+      document.getElementById('go').onclick=advance;document.getElementById('go').focus();
+    }else{
+      tried=true;b.classList.add('wrong');b.disabled=true;
+      miss(s.topic,s.q.replace(/<[^>]+>/g,''),s.o[s.a]);
+      fb.innerHTML=`<div class="fb no"><b>Not yet. Try again.</b>${r.tip}</div>`;
+    }
+  });
+}
+function matchHTML(s){
+  return `<p class="task">${s.task}</p>
+   <div class="match">
+     <div class="col"><h3>Latīna</h3>${s.left.map(w=>`<button class="tile la" data-l="${w}">${w}</button>`).join('')}</div>
+     <div class="col"><h3>English</h3>${s.right.map(w=>`<button class="tile" data-r="${w}">${w}</button>`).join('')}</div>
+   </div><div id="fb"></div><div class="row" id="next"></div>`;
+}
+function wireMatch(r,s){
+  let sel=null,left=s.pairs.length;
+  const map=Object.fromEntries(s.pairs);
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('paired'))return;
+    document.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');sel=b.dataset.l;
+  });
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('paired'))return;
+    const fb=document.getElementById('fb');
+    if(!sel){fb.innerHTML=`<div class="fb no">Pick a Latin word first, then its meaning.</div>`;return;}
+    const lb=document.querySelector(`[data-l="${sel}"]`);
+    if(map[sel]===b.dataset.r){
+      lb.classList.remove('sel');lb.classList.add('paired');b.classList.add('paired');lb.disabled=b.disabled=true;
+      sel=null;left--;fb.innerHTML='';
+      if(!left){
+        const last=S.step===r.steps.length-1;
+        fb.innerHTML=`<div class="fb ok"><b>All matched!</b>${last?'The room is clear.':'Now for the next set of words.'}</div>`;
+        document.getElementById('next').innerHTML=`<button class="btn" id="go">${last?`Collect the letter ${r.letter}`:'Next'}</button>`;
+        document.getElementById('go').onclick=advance;document.getElementById('go').focus();
+      }
+    }else{
+      miss(s.topic,sel,map[sel]);
+      [lb,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')});
+      fb.innerHTML=`<div class="fb no"><b>Not a match.</b>${r.tip}</div>`;
+    }
+  });
+}
+function advance(){
+  const r=ROOMS[S.room];
+  if(S.step<r.steps.length-1){S.step++;}else{S.room++;S.step=0;}
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderDoor(st){
+  st.innerHTML=`<section class="room" style="--c:var(--gold);--c2:var(--purple2);--cbg:var(--purplebg)">
+   <div class="room-head"><h2>Porta<small>the way out</small></h2></div>
+   <p class="task">The door has a lock with five letter wheels. You have four letters: S, A, X, U. Quartilla knows the last one.</p>
+   <p class="q"><span class="la">"Christus est ___ meum."</span></p>
+   <p class="hint">Type the whole word to open the door.</p>
+   <div class="row"><input class="code" id="code" maxlength="8" autocomplete="off" aria-label="Door code"><button class="btn" id="try">Open</button></div>
+   <div id="fb"></div></section>`;
+  const inp=document.getElementById('code');inp.focus();
+  const go=()=>{
+    const v=inp.value.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+    if(v==='saxum'){S.done=true;render();confetti();}
+    else{miss('Final lock','Christus est ___ meum.','saxum');
+      document.getElementById('fb').innerHTML=`<div class="fb no"><b>The lock does not turn.</b>Look at your letters again. Which noun from the story starts with S, A, X, U?</div>`;}
+  };
+  document.getElementById('try').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function renderEnd(st){
+  const groups={};S.misses.forEach(m=>(groups[m.topic]=groups[m.topic]||[]).push(m));
+  const rev=S.misses.length?Object.entries(groups).map(([t,l])=>`<h3>${t} <span class="count">(${l.length})</span></h3><ul>${l.map(m=>`<li><span class="la">${m.item}</span> → ${m.correct}</li>`).join('')}</ul>`).join('')
+    :`<p>You got every answer right on the first try. Perfect run!</p>`;
+  st.innerHTML=`<section class="room review" style="--c:var(--gold);--c2:var(--purple2);--cbg:var(--purplebg)">
+    <div class="room-head"><h2>Ēvāsistis!<small>you escaped</small></h2></div>
+    <p class="task">The door swings open. The slave girl has put out the torch, and everyone gets out of the īnsula safely. <i>Christus est saxum meum.</i></p>
+    <div>${S.misses.length?'<p>Here is your personal review list. These are the words and lines that tripped you up. Read them again before the next lesson.</p>':''}${rev}</div>
+    <div class="row"><button class="btn ghost" id="again">Play again</button></div></section>`;
+  document.getElementById('again').onclick=init;
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.getElementById('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cs=getComputedStyle(document.documentElement),cols=['--purple','--blue','--green','--rose','--gold'].map(v=>cs.getPropertyValue(v).trim());
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,vy:2+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6,col:cols[Math.random()*5|0]}));
+  let f=0;(function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.fillStyle=p.col;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
+    if(++f<220)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
+}
+init();
+</script>
+
+</body></html>
