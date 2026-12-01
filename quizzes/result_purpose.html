@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purpose or Result?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm teacher at your shoulder, short plain sentences.
+   IDEA: a Latin sentence laid on the desk and examined clue by clue.
+   PICTURE: the sentence itself, large, with tappable words that light up.
+   COLOUR and TYPE: Glossomathia parchment, navy, teal for purpose, gold for result; Cormorant Garamond + Nunito.
+   LAYOUT: one centred column; checklist strip, the card, then score. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EA,#0b2232);--card:light-dark(#fffdf8,#0f2d42);--ink:light-dark(#08314A,#F4F1EA);--soft:light-dark(#4d5b66,#b9c6cf);
+--line:light-dark(#e3dccb,#24465c);--teal:light-dark(#005F7B,#4fb3cf);--tealbg:light-dark(#e2f0f3,#123f50);
+--gold:light-dark(#8a6a1c,#e0c47e);--goldbg:light-dark(#f6ecd2,#3a3220);--bad:light-dark(#a33a3a,#ff9b9b);--badbg:light-dark(#f7e1e1,#4a2424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 56px}
+h1{font:700 clamp(34px,6vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 22px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.rule b{display:block;font-size:13px;color:var(--soft);font-weight:700;margin-bottom:2px}
+.p{color:var(--teal);font-weight:800}.r{color:var(--gold);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,34px);box-shadow:0 10px 30px -18px rgba(8,49,74,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:20px}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.sent{font:600 clamp(26px,4.6vw,38px)/1.5 "Cormorant Garamond",Georgia,serif;display:flex;flex-wrap:wrap;gap:4px 8px;margin:8px 0 6px}
+.tok{font:inherit;color:inherit;background:none;border:2px solid transparent;border-radius:10px;padding:0 6px;cursor:default;min-height:44px}
+.tap .tok{cursor:pointer;border-color:var(--line)}.tap .tok:hover{border-color:var(--teal)}
+.tok:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tok.ut{text-decoration:underline dotted 2px;text-underline-offset:6px}
+.tok.clueR{background:var(--goldbg);border-color:var(--gold);color:var(--gold)}
+.tok.clueP{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+.tok.subj{text-decoration:underline 3px;text-underline-offset:7px;font-style:italic}
+.tok.wrong{background:var(--badbg);border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.en{color:var(--soft);font-style:italic;min-height:1.5em;margin:0 0 18px}
+.ask{font-weight:800;margin:6px 0 12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{font:800 19px Nunito,sans-serif;border-radius:14px;padding:16px;min-height:60px;cursor:pointer;border:2px solid}
+.big small{display:block;font-weight:600;font-size:14px;opacity:.85}
+.bp{background:var(--tealbg);color:var(--teal);border-color:var(--teal)}
+.br{background:var(--goldbg);color:var(--gold);border-color:var(--gold)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:16px}
+.fb.ok{background:var(--tealbg)}.fb.no{background:var(--badbg)}
+.why{margin:14px 0 0;padding-left:20px}.why li{margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:800 16px Nunito,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.key{font-size:13px;color:var(--soft);margin-top:12px}
+.score{font:700 clamp(54px,10vw,80px)/1 "Cormorant Garamond",serif;margin:6px 0}
+.miss{border-top:1px solid var(--line);padding:10px 0}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin-top:28px}
+@media(max-width:600px){.rules{grid-template-columns:1fr}.choices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tok.wrong{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Purpose or Result?</h1>
+<p class="sub">Both clauses start with <b>ut</b> and both use a subjunctive. Read each sentence, decide, then prove it.</p>
+
+<div class="rules">
+ <div class="rule"><b>1. Look at the main clause</b>Do you see <span class="r">tam, tot, tantus</span> (also ita, sic, adeo, talis)? Then it is a <span class="r">Result</span>.</div>
+ <div class="rule"><b>2. Look at the negative</b><span class="p">ne</span> means <span class="p">Purpose</span>. <span class="r">ut ... non</span> means <span class="r">Result</span>.</div>
+ <div class="rule"><b>3. No trigger, no non?</b>It is the aim: <span class="p">Purpose</span>. In both clauses the verb is <i>subjunctive</i>.</div>
+</div>
+
+<div class="card" id="app" aria-live="polite"></div>
+<p class="foot">Glossomathia &middot; Play &middot; Listen &middot; Learn ❀</p>
+</div>
+
+<script>
+{
+const D=[
+["Multum laboro ut pecuniam _habeam_.","I work a lot in order to have money.","P"],
+["*Tam* multum laboravi ut multam pecuniam _haberem_.","I worked so much that I had a lot of money.","R"],
+["Milites fortiter pugnant ut urbem _defendant_.","The soldiers fight bravely in order to defend the city.","P"],
+["Milites *tam* fortiter pugnaverunt ut hostes _fugerent_.","The soldiers fought so bravely that the enemy fled.","R"],
+["Portas claudimus *ne* hostes _intrent_.","We close the gates so that the enemy may not enter.","P"],
+["Hostes *tot* erant ut milites urbem defendere *non* _possent_.","There were so many enemies that the soldiers could not defend the city.","R"],
+["Puer *tantam* vocem habebat ut omnes eum _audirent_.","The boy had such a loud voice that everyone heard him.","R"],
+["Marcus Romam venit ut amicum _videret_.","Marcus came to Rome to see his friend.","P"],
+["Caesar *ita* locutus est ut omnes _plauderent_.","Caesar spoke in such a way that everyone applauded.","R"],
+["Puella cucurrit *ne* sero _adveniret_.","The girl ran so that she would not arrive late.","P"],
+["Femina *tam* fessa erat ut ambulare *non* _posset_.","The woman was so tired that she could not walk.","R"],
+["Magister lente loquitur ut discipuli verba _intellegant_.","The teacher speaks slowly so that the students understand the words.","P"],
+["*Tanta* tempestas erat ut nautae navigare *non* _auderent_.","The storm was so great that the sailors did not dare to sail.","R"],
+["Cibum paramus *ne* liberi _esuriant_.","We prepare food so that the children will not be hungry.","P"],
+["*Tot* libros legit ut omnia _sciret_.","He read so many books that he knew everything.","R"],
+["Legati Romam missi sunt ut pacem _peterent_.","Envoys were sent to Rome to ask for peace.","P"],
+["Servus *adeo* timebat ut verbum dicere *non* _auderet_.","The slave was so afraid that he did not dare to say a word.","R"],
+["Fugimus *ne* _capiamur_.","We run away so that we are not captured.","P"],
+["Mons *tam* altus erat ut cacumen videre *non* _possemus_.","The mountain was so high that we could not see the top.","R"],
+["Pater filio librum dedit ut legere _disceret_.","The father gave his son a book so that he would learn to read.","P"]
+].map(([s,en,t])=>({en,t,toks:s.split(' ').map(w=>({clue:w.includes('*'),sub:w.includes('_'),w:w.replace(/[*_]/g,'')}))}));
+
+const N=10, app=document.getElementById('app');
+let order,i,step,score,max,miss,tries,firstOk;
+const bare=w=>w.toLowerCase().replace(/[.,;:!?]/g,'');
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function start(){order=shuffle(D).slice(0,N);i=0;score=0;max=0;miss=[];load()}
+function load(){step=1;tries=0;firstOk=true;draw()}
+const cur=()=>order[i];
+const clues=q=>q.toks.filter(t=>t.clue);
+const subj=q=>q.toks.find(t=>t.sub).w.replace(/[.,]/g,'');
+
+function why(q){
+ const c=clues(q).map(t=>bare(t.w)), trig=c.filter(w=>w!=='non'&&w!=='ne'), L=[];
+ if(q.t==='R'){
+  if(trig.length)L.push(`<b>${trig[0]}</b> in the main clause is a trigger word, so the ut clause tells you what happened as a result.`);
+  if(c.includes('non'))L.push('The negative is <b>ut ... non</b>, which also points to result.');
+ }else if(c.includes('ne'))L.push('The negative is <b>ne</b>, not ut non. A negative purpose uses ne.');
+ else L.push('No trigger word (tam, tot, tantus...) in the main clause and no non. The clause tells you the aim, so it is purpose.');
+ L.push(`<b><i>${subj(q)}</i></b> is the subjunctive verb, as in every purpose and result clause.`);
+ return '<ul class="why">'+L.map(l=>'<li>'+l+'</li>').join('')+'</ul>';
+}
+
+function tokHTML(q,show){
+ return q.toks.map((t,k)=>{
+  let c='tok';
+  if(bare(t.w)==='ut')c+=' ut';
+  if(show.clue&&t.clue)c+=q.t==='R'?' clueR':' clueP';
+  if(show.sub&&t.sub)c+=' subj';
+  return `<button class="${c}" data-k="${k}" ${step===2||step===3?'':'tabindex="-1"'}>${t.w}</button>`;
+ }).join('');
+}
+
+function draw(msg){
+ const q=cur(), done=step===4;
+ const show={clue:step>=3,sub:step>=4};
+ let body='';
+ if(step===1)body=`<p class="ask">Is the ut clause a purpose or a result?</p>
+  <div class="choices"><button class="big bp" data-a="P">Purpose<small>the aim: in order to</small></button>
+  <button class="big br" data-a="R">Result<small>it happened: so ... that</small></button></div>
+  <p class="key">Keyboard: P or R</p>`;
+ if(step===2)body=`<p class="ask">Prove it: tap the word that tells you.</p>`;
+ if(step===3)body=`<p class="ask">Now tap the subjunctive verb.</p>`;
+ if(done)body=why(q)+`<div class="row"><button class="btn" id="next">${i<N-1?'Next sentence':'See my score'}</button></div>`;
+ app.innerHTML=`<div class="top"><span>Sentence ${i+1} of ${N}</span><span>Points: ${score}</span></div>
+  <div class="bar"><i style="width:${(i+(done?1:0))/N*100}%"></i></div>
+  <div class="sent ${step===2||step===3?'tap':''}">${tokHTML(q,show)}</div>
+  <p class="en">${step>=2?q.en:''}</p>${msg||''}${body}`;
+ app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+ app.querySelectorAll('.tap .tok').forEach(b=>b.onclick=()=>tap(+b.dataset.k,b));
+ const n=document.getElementById('next');if(n){n.onclick=next;n.focus()}
+}
+
+function answer(a){
+ const q=cur();max++;
+ const ok=a===q.t, name=q.t==='P'?'<span class="p">Purpose</span>':'<span class="r">Result</span>';
+ if(ok)score++;else firstOk=false;
+ const msg=`<div class="fb ${ok?'ok':'no'}">${ok?'Yes! ':'Not this time. '}It is ${name}.</div>`;
+ const hasClue=clues(q).length>0;
+ step=hasClue?2:3;
+ if(!hasClue)draw(msg.replace('</div>',' No trigger word and no negative here, so there is nothing to tap for step 2.</div>'));
+ else draw(msg);
+}
+
+function tap(k,el){
+ const q=cur(), t=q.toks[k];
+ const right=step===2?t.clue:t.sub;
+ if(right){
+  if(tries===0)score++;else firstOk=false;
+  max++;tries=0;step++;
+  draw(step===4?'<div class="fb ok">Well done.</div>':'<div class="fb ok">Correct. That word is your clue.</div>');
+ }else{
+  tries++;el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');
+  if(tries>=2){
+   max++;firstOk=false;tries=0;
+   const ans=step===2?clues(q).map(c=>c.w.replace(/[.,]/g,'')).join(' / '):subj(q);
+   step++;
+   draw(`<div class="fb no">The answer was <b>${ans}</b>.</div>`);
+  }
+ }
+}
+
+function next(){
+ if(!firstOk)miss.push(cur());
+ if(i<N-1){i++;load()}else end();
+}
+
+function end(){
+ const pct=Math.round(score/max*100);
+ const line=pct>=90?'Excellent. You can tell them apart.':pct>=70?'Good work. Review the ones below.':'Keep going. Use the three steps above each time.';
+ app.innerHTML=`<p class="ask">Your score</p><div class="score">${score} / ${max}</div><p>${line}</p>
+ ${miss.length?'<p class="ask">Sentences to review</p>'+miss.map(q=>`<div class="miss"><div class="sent" style="font-size:24px">${tokHTML(q,{clue:1,sub:1})}</div><div class="en">${q.en} (${q.t==='P'?'Purpose':'Result'})</div></div>`).join(''):''}
+ <div class="row"><button class="btn" id="again">Play again</button></div>`;
+ document.getElementById('again').onclick=start;
+}
+
+document.addEventListener('keydown',e=>{
+ if(step!==1||!app.querySelector('[data-a]'))return;
+ const k=e.key.toLowerCase();if(k==='p')answer('P');if(k==='r')answer('R');
+});
+start();
+}
+</script>
+</body>
+</html>
